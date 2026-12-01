@@ -11,6 +11,22 @@ A beginner-friendly MERN project for a small salon.
 - Admin can update appointment status and manage services
 - MongoDB stores users, services, and appointments
 
+## Deploying on Netlify
+
+The site deploys to Netlify with no extra setup:
+
+- `netlify.toml` builds the React app in `frontend/` and publishes `frontend/dist`.
+- The API (`/api/*`) runs as a Netlify Server (`netlify/server/index.ts`).
+- Data is stored in Netlify Database (managed Postgres). The schema lives in `db/schema.ts` and
+  migrations in `netlify/database/migrations/` are applied automatically on deploy, including the
+  four sample salon services.
+- **The first account that signs up becomes the admin.** Every later signup is a customer.
+- `JWT_SECRET` is optional. If you don't set it, a random secret is generated once and stored in the database.
+
+To run everything locally with the Netlify CLI: `npm install`, then `netlify dev`.
+
+The `backend/` folder below is the original Express + MongoDB version for running locally without Netlify.
+
 ## Requirements
 - Node.js (LTS)
 - MongoDB Atlas account
